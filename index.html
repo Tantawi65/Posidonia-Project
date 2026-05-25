@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Lungs of the Adriatic!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sky1:#7EC9E3;--sky2:#4AABCC;--ocean1:#0a5070;--ocean2:#052d44;--ocean3:#021a2b;
+  --sand1:#FFF0A0;--sand2:#F4D060;--sand3:#D4960A;
+  --grass1:#2aaa28;--grass2:#147a12;--grass3:#093a08;--grass4:#041f03;
+  --co2:#6b5030;--o2:#9fe4ff;
+  --white:#fff;--text-dark:#0a2a3a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',Verdana,cursive;
+  background:linear-gradient(180deg,var(--ocean1) 0%,var(--ocean2) 50%,var(--ocean3) 100%);
+  min-height:100vh;overflow-x:hidden;color:var(--white)
+}
+
+/* ─── HEADER ─── */
+.hero{
+  position:relative;
+  background:linear-gradient(180deg,#b0dff0 0%,var(--sky1) 55%,var(--sky2) 100%);
+  padding:2.5rem 1rem 4rem;text-align:center;overflow:hidden
+}
+.hero::before{
+  content:'☀️';position:absolute;top:-10px;right:30px;font-size:5rem;
+  animation:sunPulse 4s ease-in-out infinite
+}
+@keyframes sunPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.08) rotate(6deg)}}
+.cloud{
+  position:absolute;background:rgba(255,255,255,0.85);border-radius:50px;
+  animation:cloudDrift linear infinite
+}
+@keyframes cloudDrift{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 200px))}}
+.hero h1{
+  font-size:clamp(1.8rem,5.5vw,3.6rem);color:var(--text-dark);
+  text-shadow:3px 3px 0 rgba(255,255,255,0.7),0 0 30px rgba(255,255,255,0.4);
+  margin-bottom:1.2rem;line-height:1.2;letter-spacing:-0.5px
+}
+.hero-intro{
+  font-size:clamp(0.9rem,2.4vw,1.15rem);color:#0a3a55;
+  max-width:660px;margin:0 auto 0.5rem;line-height:1.7;
+  background:rgba(255,255,255,0.55);border-radius:20px;padding:1.1rem 1.6rem;
+  border:2px solid rgba(255,255,255,0.6)
+}
+.hero-wave{position:absolute;bottom:-1px;left:0;width:100%;line-height:0}
+
+/* ─── SECTIONS ─── */
+.section{max-width:900px;margin:0 auto;padding:2.5rem 1rem}
+.section-title{
+  text-align:center;font-size:clamp(1.3rem,4vw,2rem);
+  color:#90dcff;text-shadow:0 2px 12px rgba(0,0,0,0.5);
+  margin-bottom:1.5rem
+}
+
+/* ─── BREATHING ANIMATION ─── */
+.breathe-wrap{
+  position:relative;width:100%;height:380px;
+  background:linear-gradient(180deg,#0a3d55 0%,#052535 60%,#021018 100%);
+  border-radius:20px;overflow:hidden;border:3px solid #3aa0d0
+}
+.bub-co2{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#a08060 0%,#604020 100%);
+  border:1.5px solid #8a6040;pointer-events:none;
+  animation:fallDown var(--d,4s) ease-in infinite var(--dl,0s)
+}
+@keyframes fallDown{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  8%{opacity:.85}
+  80%{opacity:.7}
+  100%{transform:translateY(400px) translateX(var(--dx,8px));opacity:0}
+}
+.bub-o2{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#d8f6ff 0%,#70ccf0 100%);
+  border:1.5px solid rgba(100,200,240,.8);pointer-events:none;
+  animation:riseUp var(--d,5s) ease-out infinite var(--dl,0s)
+}
+@keyframes riseUp{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  8%{opacity:.9}
+  85%{opacity:.8}
+  100%{transform:translateY(-400px) translateX(var(--dx,-10px));opacity:0}
+}
+.breathe-legend{
+  position:absolute;top:12px;display:flex;gap:10px;
+  left:50%;transform:translateX(-50%);white-space:nowrap;z-index:5
+}
+.leg-pill{
+  font-size:.75rem;font-weight:bold;padding:5px 12px;border-radius:30px;
+  display:flex;align-items:center;gap:5px
+}
+.leg-co2{background:rgba(90,60,20,.75);color:#f0c880;border:1.5px solid #a08040}
+.leg-o2{background:rgba(20,70,100,.75);color:#b0eaff;border:1.5px solid #50b8e0}
+.breathe-arrow-co2{
+  position:absolute;top:50px;left:50%;transform:translateX(-50%);
+  font-size:.75rem;color:#c09050;opacity:.6;letter-spacing:1px
+}
+.grass-bed{
+  position:absolute;bottom:0;left:0;width:100%;
+  display:flex;align-items:flex-end;gap:1px;overflow:hidden
+}
+.gblade{
+  flex:1;min-width:8px;background:linear-gradient(0deg,var(--grass4),var(--grass2));
+  border-radius:40% 40% 0 0;transform-origin:bottom center;
+  animation:sway var(--sd,2.8s) ease-in-out infinite var(--sdl,0s)
+}
+@keyframes sway{0%,100%{transform:rotate(var(--r1,-7deg))}50%{transform:rotate(var(--r2,7deg))}}
+.sand-floor{position:absolute;bottom:0;left:0;width:100%;height:18px;background:var(--sand2);z-index:0}
+.posidonia-tag{
+  position:absolute;bottom:100px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.55);color:#70ff70;font-size:.8rem;font-weight:bold;
+  padding:4px 14px;border-radius:20px;white-space:nowrap;z-index:6;border:1px solid #30a030
+}
+
+/* ─── INFO CARDS ─── */
+.cards{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap}
+.card{
+  flex:1;min-width:170px;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);
+  border-radius:18px;padding:1.2rem 1rem;text-align:center
+}
+.card .ci{font-size:2.4rem;margin-bottom:.5rem}
+.card h3{font-size:.95rem;color:#90dcff;margin-bottom:.4rem}
+.card p{font-size:.82rem;line-height:1.55;color:#b8d8f0}
+
+/* ─── GAME ─── */
+.game-guide{
+  text-align:center;color:#90dcff;font-size:clamp(.8rem,2vw,.95rem);
+  margin-bottom:1rem;background:rgba(0,0,0,.3);border-radius:10px;padding:.6rem 1rem
+}
+.game-wrap{
+  position:relative;width:100%;height:480px;
+  border-radius:20px;overflow:hidden;border:4px solid #3aa0d0;
+  cursor:default;user-select:none
+}
+.g-water{
+  position:absolute;top:0;left:0;width:100%;height:72%;
+  background:linear-gradient(180deg,#0a4f72 0%,#052a40 100%);z-index:1
+}
+/* Ripple lines on water */
+.g-water::after{
+  content:'';position:absolute;left:0;bottom:0;width:100%;height:40px;
+  background:repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0) 0px,rgba(255,255,255,0) 6px,
+    rgba(255,255,255,.04) 6px,rgba(255,255,255,.04) 7px
+  )
+}
+/* Seabed Dynamic Grid */
+.g-seabed {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 28%;
+  display: flex; z-index: 2;
+}
+.g-patch {
+  flex: 1; height: 100%; position: relative; overflow: hidden;
+  transition: filter 0.3s;
+}
+.g-patch.sand {
+  background:linear-gradient(180deg,var(--sand1) 0%,var(--sand2) 40%,var(--sand3) 100%);
+  border-top: 2px solid rgba(255,255,255,0.2);
+}
+.g-sand-ripples{
+  position:absolute;bottom:6px;left:5%;width:90%;
+  display:flex;gap:8px;opacity:.35
+}
+.g-sand-ripples span{
+  flex:1;height:3px;background:var(--sand3);border-radius:2px
+}
+.g-sand-label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:clamp(.65rem,1.8vw,1rem);font-weight:bold;color:#8b5c08;
+  text-shadow:0 1px 2px rgba(255,255,255,.5);white-space:nowrap;text-align:center
+}
+.g-patch.grass {
+  background:var(--grass4);
+  border-top: 2px solid rgba(0,0,0,0.2);
+}
+.g-grass-blades{
+  position:absolute;bottom:0;left:0;width:100%;height:100%;
+  display:flex;align-items:flex-end;gap:1px
+}
+.ggblade{
+  flex:1;min-width:6px;transform-origin:bottom center;
+  background:linear-gradient(0deg,var(--grass4),var(--grass1));
+  border-radius:40% 40% 0 0;
+  animation:sway var(--sd,2.5s) ease-in-out infinite var(--sdl,0s)
+}
+.g-grass-label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:clamp(.6rem,1.8vw,.9rem);font-weight:bold;color:#70ff70;
+  text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap;text-align:center
+}
+/* Boat */
+.g-boat{
+  position:absolute;top:8px;font-size:clamp(2.5rem,7vw,3.8rem);z-index:10;
+  filter:drop-shadow(2px 4px 8px rgba(0,0,0,.6));
+  pointer-events: none; /* Let clicks pass through to game area */
+}
+/* Anchor */
+.g-anchor{
+  position:absolute;top:60px;font-size:2.4rem;z-index:10;display:none;
+  filter:drop-shadow(1px 3px 5px rgba(0,0,0,.7));pointer-events:none
+}
+/* Chain */
+.g-chain{
+  position:absolute;width:3px;z-index:9;display:none;
+  background:repeating-linear-gradient(
+    180deg,rgba(210,200,180,.9) 0px,rgba(210,200,180,.9) 5px,
+    rgba(140,130,110,.6) 5px,rgba(140,130,110,.6) 10px
+  )
+}
+/* Feedback box */
+.g-feedback{
+  position:absolute;left:50%;transform:translateX(-50%);
+  padding:12px 18px;border-radius:18px;font-size:clamp(.8rem,2.5vw,1rem);
+  font-weight:bold;text-align:center;max-width:82%;display:none;
+  animation:popIn .4s cubic-bezier(.34,1.56,.64,1);z-index:20;line-height:1.4
+}
+@keyframes popIn{
+  0%{transform:translateX(-50%) scale(.4);opacity:0}
+  100%{transform:translateX(-50%) scale(1);opacity:1}
+}
+.g-feedback-ok{
+  background:rgba(30,170,80,.92);color:#fff;
+  border:3px solid #20c060;box-shadow:0 0 24px rgba(30,220,80,.5)
+}
+.g-feedback-bad{
+  background:rgba(210,40,30,.92);color:#fff;
+  border:3px solid #ff3030;box-shadow:0 0 24px rgba(255,40,40,.5)
+}
+/* Happy fish */
+.g-fish{
+  position:absolute;font-size:2rem;display:none;z-index:12;
+  animation:fishBob 1.2s ease-in-out infinite
+}
+@keyframes fishBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.1)}}
+/* Flash overlays */
+@keyframes flashOk{0%,100%{background:transparent}50%{background:rgba(0,220,80,.18)}}
+@keyframes flashBad{0%,100%{background:transparent}40%,60%{background:rgba(255,30,30,.22)}}
+.flash-ok{animation:flashOk .5s ease 3}
+.flash-bad{animation:flashBad .5s ease 3}
+/* Grass shake */
+@keyframes shakeGrass{
+  0%,100%{transform:rotate(0deg)}
+  20%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}80%{transform:rotate(-8deg)}
+}
+.grass-shake .ggblade{animation:shakeGrass .12s linear infinite !important}
+
+/* ─── CONTROLS ─── */
+.game-controls{
+  display:flex;justify-content:center;gap:1rem;margin-top:1.5rem;flex-wrap:wrap
+}
+.btn{
+  font-family:'Comic Sans MS','Chalkboard SE',cursive;
+  font-size:clamp(.9rem,2.5vw,1.1rem);font-weight:bold;
+  padding:.8rem 2.2rem;border:3px solid transparent;border-radius:50px;
+  cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;
+  box-shadow:0 5px 14px rgba(0,0,0,.4)
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-drop{
+  background:linear-gradient(160deg,#e8a820 0%,#c07010 100%);
+  color:#fff;border-color:#905010
+}
+.btn-reset{
+  background:linear-gradient(160deg,#30aadc 0%,#1060a0 100%);
+  color:#fff;border-color:#0840780
+}
+.score-bar{
+  text-align:center;margin-top:1rem;font-size:.9rem;
+  color:#80c8f0
+}
+
+/* ─── FOOTER ─── */
+footer{
+  text-align:center;padding:2rem 1rem;
+  color:rgba(255,255,255,.45);font-size:.8rem;border-top:1px solid rgba(255,255,255,.1)
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:600px){
+  .game-wrap{height:380px}
+  .breathe-wrap{height:300px}
+  .g-zone-hint{font-size:.6rem;padding:2px 6px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ HEADER -->
+<header class="hero">
+  <!-- Animated clouds -->
+  <div class="cloud" style="top:18px;left:-200px;width:140px;height:38px;animation-duration:22s;animation-delay:0s"></div>
+  <div class="cloud" style="top:40px;left:-200px;width:100px;height:28px;animation-duration:30s;animation-delay:8s;opacity:.65"></div>
+  <div class="cloud" style="top:12px;left:-200px;width:160px;height:45px;animation-duration:18s;animation-delay:14s"></div>
+
+  <h1>🌊 Save the Lungs<br>of the Adriatic! 🌿</h1>
+  <p class="hero-intro">
+    Posidonia is a magical underwater grass. It breathes in bad air ☁️ and breathes out fresh oxygen 💨 for the fish!
+    But heavy boat anchors can hurt it. <strong>Can you help us protect the ocean's lungs?</strong>
+  </p>
+
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+         style="width:100%;height:50px;display:block;">
+      <defs>
+        <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2090c0"/>
+          <stop offset="100%" stop-color="#0a5070"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,25 C200,55 400,0 600,25 C800,50 1000,5 1200,25 C1280,35 1360,15 1440,25
+               L1440,60 L0,60 Z" fill="url(#wg)"/>
+      <path d="M0,35 C180,15 360,50 540,30 C720,10 900,50 1080,32 C1200,20 1320,42 1440,30
+               L1440,60 L0,60 Z" fill="#0a5070" opacity=".6"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 1 -->
+<section class="section">
+  <h2 class="section-title">🫁 How Posidonia Breathes</h2>
+
+  <div class="breathe-wrap" id="bWrap">
+    <!-- Legend -->
+    <div class="breathe-legend">
+      <span class="leg-pill leg-co2">⬇️ CO₂ (bad gas absorbed)</span>
+      <span class="leg-pill leg-o2">⬆️ O₂ (fresh oxygen released)</span>
+    </div>
+
+    <!-- Bubbles injected by JS -->
+
+    <!-- Grass blades -->
+    <div class="grass-bed" id="bGrass"></div>
+
+    <!-- Posidonia label -->
+    <div class="posidonia-tag">🌿 Posidonia oceanica</div>
+
+    <!-- Sand floor -->
+    <div class="sand-floor"></div>
+
+    <!-- Decorative fish -->
+    <div id="decFish1" style="position:absolute;bottom:130px;font-size:1.8rem;animation:decoSwim 10s linear 1s infinite;z-index:7">🐠</div>
+    <div id="decFish2" style="position:absolute;bottom:170px;font-size:1.4rem;animation:decoSwim 15s linear 5s infinite;z-index:7">🐡</div>
+    <div id="decFish3" style="position:absolute;bottom:200px;font-size:1rem;animation:decoSwim 20s linear 9s infinite;z-index:7">🦐</div>
+  </div>
+
+  <style>
+    @keyframes decoSwim{
+      0%{transform:translateX(-80px);opacity:0}
+      5%{opacity:.8}
+      92%{opacity:.8}
+      100%{transform:translateX(1100px);opacity:0}
+    }
+  </style>
+
+  <!-- Info cards -->
+  <div class="cards">
+    <div class="card">
+      <div class="ci">🌡️</div>
+      <h3>CO₂ Fighter</h3>
+      <p>One meadow absorbs as much CO₂ as 15 football fields of forest!</p>
+    </div>
+    <div class="card">
+      <div class="ci">🐟</div>
+      <h3>Ocean Nursery</h3>
+      <p>Hundreds of creatures shelter and grow in Posidonia meadows.</p>
+    </div>
+    <div class="card">
+      <div class="ci">⏳</div>
+      <h3>Super Slow Grower</h3>
+      <p>Posidonia grows only 1–2 cm per year. Damage takes centuries to heal!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 2 -->
+<section class="section">
+  <h2 class="section-title">⚓ Drop the Anchor!</h2>
+  <p class="game-guide">
+    🖱️ Tap or click the game area to <strong>Drop Anchor!</strong> Wait for the boat to pass over SAND. The boat gets faster each level!
+  </p>
+
+  <div class="game-wrap" id="gWrap" style="cursor: pointer;">
+    <div class="g-water"></div>
+
+    <!-- Dynamic Seabed -->
+    <div class="g-seabed" id="gSeabed"></div>
+
+    <!-- Boat -->
+    <div class="g-boat" id="gBoat">⛵</div>
+
+    <!-- Chain -->
+    <div class="g-chain" id="gChain"></div>
+
+    <!-- Anchor -->
+    <div class="g-anchor" id="gAnchor">⚓</div>
+
+    <!-- Feedback -->
+    <div class="g-feedback" id="gFeedback"></div>
+
+    <!-- Happy fish -->
+    <div class="g-fish" id="gFish">🐟</div>
+  </div>
+
+  <div class="game-controls">
+    <button class="btn btn-reset" id="resetBtn" onclick="resetGame()" style="display:none">🔄 Pull Up Anchor & Next Round!</button>
+  </div>
+  <div class="score-bar" id="scoreLine">
+    Level: <strong id="levelDisplay">1</strong> &nbsp;|&nbsp; Anchors saved 🌿: <strong id="sCnt">0</strong>
+  </div>
+</section>
+
+<footer>
+  <p>🌊 Educational prototype · NGO Murter, Croatia · Protecting <em>Posidonia oceanica</em> 🌿</p>
+</footer>
+
+<script>
+/* ══════════ BREATHING ANIMATION ══════════ */
+(function(){
+  const wrap = document.getElementById('bWrap');
+  const grassEl = document.getElementById('bGrass');
+  const W = wrap.offsetWidth || 700;
+  const H = wrap.offsetHeight || 380;
+  const grassH = Math.round(H * 0.30);
+
+  // Build grass blades
+  const bladeCount = Math.floor(W / 11) + 4;
+  for(let i=0;i<bladeCount;i++){
+    const b = document.createElement('div');
+    b.className = 'gblade';
+    const h = 40 + Math.random()*55;
+    const r1 = -(4+Math.random()*8);
+    const r2 = (4+Math.random()*8);
+    b.style.cssText = `height:${h}px;--sd:${2+Math.random()*2}s;--sdl:${-Math.random()*4}s;--r1:${r1}deg;--r2:${r2}deg;`;
+    grassEl.appendChild(b);
+  }
+  grassEl.style.height = grassH+'px';
+
+  // CO2 bubbles (float down, dark brownish)
+  const co2xs = [8,18,28,38,48,58,68,78,88];
+  co2xs.forEach((xp, i) => {
+    const sz = 9 + Math.random()*13;
+    const b = document.createElement('div');
+    b.className = 'bub-co2';
+    b.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      left:${xp + Math.random()*5}%;
+      top:-${sz+4}px;
+      --d:${3.5+Math.random()*3}s;
+      --dl:${-Math.random()*7}s;
+      --dx:${-10+Math.random()*20}px;
+    `;
+    if(i===0||i===4){
+      const lbl = document.createElement('span');
+      lbl.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:0.55rem;font-weight:bold;color:#f0c060;white-space:nowrap;pointer-events:none;';
+      lbl.textContent='CO₂';
+      b.appendChild(lbl);
+    }
+    wrap.appendChild(b);
+  });
+
+  // O2 bubbles (float up, bright blue-white)
+  const o2xs = [12,22,32,42,52,62,72,82];
+  o2xs.forEach(xp => {
+    const sz = 7 + Math.random()*11;
+    const b = document.createElement('div');
+    b.className = 'bub-o2';
+    const bottomStart = grassH + 5;
+    b.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      left:${xp + Math.random()*5}%;
+      bottom:${bottomStart}px;
+      --d:${3+Math.random()*4}s;
+      --dl:${-Math.random()*8}s;
+      --dx:${-12+Math.random()*24}px;
+    `;
+    wrap.appendChild(b);
+  });
+
+  // Sand ripple spans
+  const sandR = document.getElementById('sandRipples');
+  if(sandR) for(let i=0;i<8;i++){const s=document.createElement('span');sandR.appendChild(s);}
+})();
+
+/* ══════════ GAME ══════════ */
+const gWrap   = document.getElementById('gWrap');
+const gSeabed = document.getElementById('gSeabed');
+const gBoat   = document.getElementById('gBoat');
+const gAnchor = document.getElementById('gAnchor');
+const gChain  = document.getElementById('gChain');
+const gFB     = document.getElementById('gFeedback');
+const gFish   = document.getElementById('gFish');
+const resetBtn= document.getElementById('resetBtn');
+const sCnt    = document.getElementById('sCnt');
+const levelDisplay = document.getElementById('levelDisplay');
+
+let boatPct = 5;
+let boatDir = 1;
+let boatSpeed = 0.5;
+let level = 1;
+let score = 0;
+let gameOn = false;
+let animFrame;
+let patchTypes = [];
+const PATCH_COUNT = 5;
+
+function buildSeabed() {
+  gSeabed.innerHTML = '';
+  patchTypes = [];
+  
+  const sandProb = Math.max(0.2, 0.6 - (level * 0.05));
+  let hasSand = false;
+  
+  for(let i=0; i<PATCH_COUNT; i++){
+    const isSand = Math.random() < sandProb;
+    if(isSand) hasSand = true;
+    patchTypes.push(isSand ? 'sand' : 'grass');
+  }
+  
+  if(!hasSand){
+    const ri = Math.floor(Math.random() * PATCH_COUNT);
+    patchTypes[ri] = 'sand';
+  }
+  
+  patchTypes.forEach((type, idx) => {
+    const p = document.createElement('div');
+    p.className = `g-patch ${type}`;
+    p.id = `patch-${idx}`;
+    if(type === 'sand'){
+      p.innerHTML = `
+        <div class="g-sand-ripples"><span></span><span></span><span></span><span></span></div>
+        <div class="g-sand-label">🏖️ SAND</div>
+      `;
+    } else {
+      let bladesHTML = '<div class="g-grass-blades">';
+      const cnt = 12;
+      for(let j=0; j<cnt; j++){
+        const h = 45 + Math.random()*52;
+        const r1=-(5+Math.random()*9), r2=(5+Math.random()*9);
+        bladesHTML += `<div class="ggblade" style="height:${h}%;--sd:${2+Math.random()*1.5}s;--sdl:${-Math.random()*3}s;--r1:${r1}deg;--r2:${r2}deg;"></div>`;
+      }
+      bladesHTML += `</div><div class="g-grass-label">🌿 POSIDONIA</div>`;
+      p.innerHTML = bladesHTML;
+    }
+    gSeabed.appendChild(p);
+  });
+}
+
+function gameLoop() {
+  if (!gameOn) return;
+  
+  boatPct += boatSpeed * boatDir;
+  if(boatPct >= 90) boatDir = -1;
+  if(boatPct <= 5) boatDir = 1;
+  
+  const cw = gWrap.offsetWidth;
+  const bw = gBoat.offsetWidth || 55;
+  const px = (boatPct/100)*cw - bw/2;
+  gBoat.style.left = Math.max(0, Math.min(cw-bw, px))+'px';
+  
+  animFrame = requestAnimationFrame(gameLoop);
+}
+
+function initRound() {
+  gameOn = true;
+  boatSpeed = 0.3 + (level * 0.1);
+  resetBtn.style.display = 'none';
+  gAnchor.style.display = 'none';
+  gChain.style.display = 'none';
+  gFB.style.display = 'none';
+  gFish.style.display = 'none';
+  gWrap.classList.remove('flash-ok','flash-bad');
+  Array.from(document.getElementsByClassName('g-patch')).forEach(p => p.classList.remove('grass-shake'));
+  
+  buildSeabed();
+  gameLoop();
+}
+
+gWrap.addEventListener('mousedown', dropAnchor);
+gWrap.addEventListener('touchstart', dropAnchor, {passive: false});
+
+function dropAnchor(e) {
+  if (!gameOn) return;
+  if (e) e.preventDefault();
+  gameOn = false;
+  cancelAnimationFrame(animFrame);
+
+  const cw = gWrap.offsetWidth;
+  const ch = gWrap.offsetHeight;
+  const bw = gBoat.offsetWidth || 55;
+  const boatLeft = parseFloat(gBoat.style.left)||0;
+  const cx = boatLeft + bw/2;
+
+  gAnchor.style.left = (cx-20)+'px';
+  gAnchor.style.top  = '65px';
+  gAnchor.style.display='block';
+
+  gChain.style.left  = (cx-1)+'px';
+  gChain.style.top   = '72px';
+  gChain.style.height= '0px';
+  gChain.style.display='block';
+
+  const seabedY = ch * 0.72 - 36;
+  const startY  = 65;
+  let t0 = null;
+  const dur = 650;
+
+  function fall(ts){
+    if(!t0) t0=ts;
+    const p = Math.min((ts-t0)/dur, 1);
+    const e = 1 - Math.pow(1-p, 2.2);
+    const y = startY + e*(seabedY - startY);
+    gAnchor.style.top = y+'px';
+    gChain.style.height= (y - 72 + 20)+'px';
+    if(p<1) requestAnimationFrame(fall);
+    else checkLanding(cx, cw, ch);
+  }
+  requestAnimationFrame(fall);
+}
+
+function checkLanding(cx, cw, ch){
+  const patchWidth = cw / PATCH_COUNT;
+  let hitIdx = Math.floor(cx / patchWidth);
+  if(hitIdx < 0) hitIdx = 0;
+  if(hitIdx >= PATCH_COUNT) hitIdx = PATCH_COUNT - 1;
+  
+  const hitType = patchTypes[hitIdx];
+  const hitPatchEl = document.getElementById(`patch-${hitIdx}`);
+
+  if(hitType === 'sand') {
+    score++;
+    sCnt.textContent = score;
+    gWrap.classList.add('flash-ok');
+    
+    if (score % 3 === 0) {
+      level++;
+      levelDisplay.textContent = level;
+      gFB.className = 'g-feedback g-feedback-ok';
+      gFB.innerHTML = '🎉 Level Up! The boat is getting faster!';
+    } else {
+      gFB.className = 'g-feedback g-feedback-ok';
+      gFB.innerHTML = '🎉 Safe! Posidonia is protected! 🌿🐠';
+    }
+    
+    gFB.style.bottom = (ch*0.3)+'px';
+    gFB.style.display='block';
+    hitPatchEl.style.filter = 'brightness(1.2)';
+    gFish.style.left  = (cx-16)+'px';
+    gFish.style.bottom= (ch*0.28)+'px';
+    gFish.style.display='block';
+    setTimeout(()=>gWrap.classList.remove('flash-ok'), 1600);
+  } else {
+    gWrap.classList.add('flash-bad');
+    gFB.className = 'g-feedback g-feedback-bad';
+    gFB.innerHTML = '😢 Oops! You hit the Posidonia!';
+    gFB.style.bottom = (ch*0.3)+'px';
+    gFB.style.display='block';
+    hitPatchEl.classList.add('grass-shake');
+    setTimeout(()=>{ hitPatchEl.classList.remove('grass-shake'); gWrap.classList.remove('flash-bad'); }, 1600);
+  }
+
+  resetBtn.style.display='inline-block';
+}
+
+function resetGame() {
+  initRound();
+}
+
+// Start game
+initRound();
+</script>
+</body>
+</html>
